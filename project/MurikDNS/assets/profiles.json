@@ -1,0 +1,113 @@
+[
+  {
+    "Name": "Zapret DNS (Нидерланды)",
+    "Addresses": [
+      "83.217.211.149"
+    ],
+    "Doh": "https://dns.zapret.moe/dns-query"
+  },
+  {
+    "Name": "GeoHide Europe",
+    "Addresses": [
+      "5.175.161.3",
+      "5.175.161.40"
+    ],
+    "Doh": "https://eu.geohide.ru/dns-query"
+  },
+  {
+    "Name": "GeoHide USA",
+    "Addresses": [
+      "192.255.159.240",
+      "192.255.159.241"
+    ],
+    "Doh": "https://us.geohide.ru/dns-query"
+  },
+  {
+    "Name": "GeoHide RU (другой вход)",
+    "Addresses": [
+      "159.194.200.33",
+      "193.233.112.67"
+    ],
+    "Doh": "https://geohide.ru/dns-query"
+  },
+  {
+    "Name": "GeoHide Europe — резерв",
+    "Addresses": [
+      "45.13.237.213",
+      "31.25.239.132"
+    ],
+    "Doh": "https://eu.geohide.ru/dns-query"
+  },
+  {
+    "Name": "GeoHide USA — резерв",
+    "Addresses": [
+      "192.3.233.253",
+      "107.175.76.134"
+    ],
+    "Doh": "https://us.geohide.ru/dns-query"
+  },
+  {
+    "Name": "WebShift DNS",
+    "Addresses": [
+      "31.31.207.68"
+    ],
+    "Doh": "https://d.webshiftvpn.ru/dns-query"
+  },
+  {
+    "Name": "Bezmezhau DNS (Беларусь)",
+    "Addresses": [
+      "181.215.40.49"
+    ],
+    "Doh": "https://dns.bezmezhau.com/dns-query"
+  },
+  {
+    "Name": "Bezmezhau — резерв",
+    "Addresses": [
+      "31.58.216.201"
+    ],
+    "Doh": "https://dns.bezmezhau.com/dns-query"
+  },
+  {
+    "Name": "Bezmezhau — прежний сервер",
+    "Addresses": [
+      "143.20.64.55"
+    ],
+    "Doh": "https://dns.bezmezhau.com/dns-query"
+  },
+  {
+    "Name": "Malw DNS",
+    "Addresses": [
+      "179.254.166.171"
+    ],
+    "Doh": "https://dns.malw.link/dns-query"
+  },
+  {
+    "Name": "Comss.one",
+    "Addresses": [
+      "195.133.25.16"
+    ],
+    "Doh": "https://dns.comss.one/dns-query"
+  },
+  {
+    "Name": "Comss.one — резерв",
+    "Addresses": [
+      "83.220.169.155",
+      "212.109.195.93"
+    ],
+    "Doh": "https://dns.comss.one/dns-query"
+  },
+  {
+    "Name": "Comss.one — фильтрация",
+    "Addresses": [
+      "195.133.25.16"
+    ],
+    "Doh": "https://router.comss.one/dns-query"
+  },
+  {
+    "Name": "Astracat / Commonnet",
+    "Addresses": [
+      "94.181.44.39"
+    ],
+    "Doh": "https://dns.commonnet.work/dns-query"
+  }
+]
