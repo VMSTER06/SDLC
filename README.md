@@ -50,8 +50,9 @@
 - спецификация требований: [srs/srs-murikdns.md](srs/srs-murikdns.md);
 - модели SysML v2: [srs/models](srs/models), изображения: [srs/images](srs/images);
 - описание проектирования: [sdd/sdd-murikdns.md](sdd/sdd-murikdns.md), схемы: [sdd/diagrams](sdd/diagrams);
-- архитектурные решения: [adr](adr) (ADR-0001…0005);
-- переписка с Заказчиком и планы реализации: [sdd/correspondence-and-plans.md](sdd/correspondence-and-plans.md).
+- архитектурные решения: [adr](adr) (ADR-0001…0008);
+- переписка с Заказчиком и планы реализации: [sdd/correspondence-and-plans.md](sdd/correspondence-and-plans.md);
+- исходные тексты проекта: [project/MurikDNS](project/MurikDNS).
 
 ## Ветки
 
@@ -62,6 +63,8 @@
 | `ProjectTemplate` | Шаблон проекта и описание (слита в `main`) |
 | `lab3` | Спецификация требований курсового проекта Murik DNS (лабораторная работа №3) |
 | `lab4` | Системные требования, SDD, ADR и планы реализации Murik DNS (лабораторная работа №4) |
+| `lab5` | Динамическое моделирование UML 2.5, глоссарий, доп. спецификации, ADR-0006 и код ядра Murik DNS (лабораторная работа №5) |
+| `lab6` | Статическая структура UML 2.5 (классы, компоненты, развёртывание), SDD v0.4, ADR-0006…0008 и код Murik DNS (лабораторная работа №6) |
 
 ## Сборка
 

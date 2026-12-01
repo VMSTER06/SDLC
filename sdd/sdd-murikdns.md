@@ -2,13 +2,13 @@
 
 Для **Murik DNS 3.1** — настольного приложения для подбора и подключения DNS-серверов, обеспечивающих доступ к ChatGPT, Claude и другим выбранным сервисам
 
-Версия 0.3
+Версия 0.4
 
 Подготовил Мурачев В. К., гр. 434701
 
 БГУИР, военный факультет, кафедра ЭВМ
 
-18.11.2026
+01.12.2026
 
 ## Оглавление
 
@@ -49,6 +49,8 @@
 | Мурачев В. К. | 16.11.2026 | Первая редакция: точки зрения, представления VIEW-01…09, системные требования, ADR-0001…0003, план 0.1 | 0.1 |
 | Мурачев В. К. | 17.11.2026 | Раунд 1: приоритеты Заказчика (F-06, F-07, F-09), ADR-0004, план 0.2 на 200 ч | 0.2 |
 | Мурачев В. К. | 18.11.2026 | Раунд 2: отменены тема и Windows 10, добавлен F-10 (SYS-FUNC-009, 010), ADR-0005, план 0.3 с Junior | 0.3 |
+| Мурачев В. К. | 01.12.2026 | ЛР5: добавлены глоссарий, дополнительные спецификации, UML 2.5 диаграммы (Use Case, Activity, State Machine, Sequence по коду Engine::connect), ADR-0006 и код ядра в project/MurikDNS | 0.4 |
+| Мурачев В. К. | 01.12.2026 | ЛР № 6: детализированные диаграммы UML 2.5 (классы, компоненты, развёртывание) в `.puml` и `.png`, ADR-0006…0008 | 0.4 |
 
 ---
 
@@ -84,6 +86,9 @@
 | MADR 4.0, https://adr.github.io/madr/ | Нормативная |
 | SRS Murik DNS: [srs-murikdns.md](../srs/srs-murikdns.md), версия 0.3 | Нормативная |
 | Переписка и планы: [correspondence-and-plans.md](correspondence-and-plans.md) | Справочная |
+| Глоссарий проекта: [glossary.md](glossary.md) | Нормативная |
+| Дополнительные спецификации: [supplementary-specifications.md](supplementary-specifications.md) | Нормативная |
+| Спецификация актёров и прецедентов: [uml/usecase-spec.md](uml/usecase-spec.md) | Нормативная |
 
 ### 1.5 Обзор документа {#15-document-overview}
 
@@ -180,20 +185,22 @@
 - **ID:** VIEW-02-composition
 - **Title:** Композиция подсистем
 - **Viewpoint:** Composition
-- **Representation:** три слоя с однонаправленными зависимостями: представление (Window, Settings, TrayIcon, ProfileEditor), ядро murik::core (Engine, Benchmarks, Policy, Storage, ProfileCatalog), адаптеры Windows (WindowsNetwork, NativeProbe, Scheduler).
+- **Representation:** три структурированные подсистемы `«subsystem»` (`PresentationUI`, `MurikCore`, `WindowsPlatform`) с внутренней структурой, портами, предоставляемыми/требуемыми интерфейсами (`IDnsControl`, `IBenchmark`, `IProfileCatalog`, `IPolicyEvents`, `INetwork`, `IProbe`, `IScheduler`), коннекторами сборки (ball-and-socket) и коннекторами делегирования. Исходник UML 2.5: [uml-component-diagram.puml](diagrams/uml-component-diagram.puml).
 
 ![VIEW-02 Композиция](diagrams/01-composition.png)
+![VIEW-02 Компоненты UML 2.5](diagrams/uml-component-diagram.png)
 
-- **More Information:** ADR-0001.
+- **More Information:** ADR-0001, ADR-0007.
 
 - **ID:** VIEW-03-logical
 - **Title:** Логическая модель классов
 - **Viewpoint:** Logical
-- **Representation:** Engine использует интерфейсы Network и Probe и класс Storage; Benchmarks — Probe; Policy выдаёт решения Decision для Window. Реализации WindowsNetwork и NativeProbe подменяются FakeNetwork и FakeProbe в тестах.
+- **Representation:** детальная диаграмма классов UML 2.5: `Window`, `ProfileEditor`, `CheckDelegate` наследуют классы Qt (`--|>`); `WindowsNetwork`/`FakeNetwork` и `NativeProbe`/`FakeProbe` реализуют интерфейсы `Network` и `Probe` (`..|>`); `Window` композирует (`*--`) `Engine`, `Benchmarks`, `Policy`, `State`; `Engine` и `Benchmarks` агрегируют (`o--`) `Storage`, `Network`, `Probe`. Отражены видимость (`+`, `-`, `#`), конструкторы `«create»`, статические методы и перечисления. Исходник UML 2.5: [uml-class-diagram.puml](diagrams/uml-class-diagram.puml).
 
 ![VIEW-03 Классы](diagrams/02-classes.png)
+![VIEW-03 Классы UML 2.5](diagrams/uml-class-diagram.png)
 
-- **More Information:** REQ-MAINT-001, ADR-0001.
+- **More Information:** REQ-MAINT-001, ADR-0001, ADR-0006.
 
 - **ID:** VIEW-04-information
 - **Title:** Информационная модель
@@ -205,13 +212,19 @@
 - **More Information:** REQ-INT-005, REQ-INST-002, ADR-0002.
 
 - **ID:** VIEW-05-interaction
-- **Title:** Сценарий «Подобрать и подключить»
+- **Title:** Сценарий «Подобрать и подключить» и детальная последовательность `Engine::connect`
 - **Viewpoint:** Interaction
-- **Representation:** Window запускает Benchmarks::run в фоне, Probe проверяет профили параллельно, rank выбирает лучший, Engine сохраняет оригинал, применяет профиль и при ошибке откатывает.
+- **Representation:** На уровне подсистем Window запускает Benchmarks::run в фоне, Probe проверяет профили параллельно, rank выбирает лучший, Engine сохраняет оригинал, применяет профиль и при ошибке откатывает. На уровне реального кода (`project/MurikDNS/core.cpp:398–503`) разработана детальная UML 2.5 диаграмма последовательности `sd Engine::connect` с блоками НАЧАЛО/КОНЕЦ (gate), ограничением `{<= 8000ms}`, фрагментами `opt`/`alt`/`loop` и ссылками `ref restoreAdapter`, а также диаграмма активности ВИ-1 (`07-activity-uml.png`) и диаграмма вариантов использования (`06-usecase-uml.png`).
 
-![VIEW-05 Последовательность](diagrams/04-sequence-connect.png)
+![VIEW-05 Последовательность (высокоуровневая)](diagrams/04-sequence-connect.png)
 
-- **More Information:** ВИ-1, REQ-FUNC-001…005, REQ-REL-001.
+![VIEW-05b Последовательность Engine::connect по коду](diagrams/09-sequence-code-uml.png)
+
+![VIEW-05c Варианты использования UML](diagrams/06-usecase-uml.png)
+
+![VIEW-05d Диаграмма активности ВИ-1](diagrams/07-activity-uml.png)
+
+- **More Information:** ВИ-1…ВИ-7 ([usecase-spec.md](uml/usecase-spec.md)), REQ-FUNC-001…005, REQ-REL-001, ADR-0006.
 
 - **ID:** VIEW-06-algorithm
 - **Title:** Оценка и ранжирование профилей
@@ -222,8 +235,11 @@
 - **ID:** VIEW-07-state
 - **Title:** Состояния подключения и автомат Policy
 - **Viewpoint:** State Dynamics
-- **Representation:** состояния Отключено → Подбор → Применение → Подключено → Ожидание сети → Применение; ошибка применения → Восстановление → Отключено (рисунок 4 SRS). Policy вычисляет действие None, WaitingNetwork, WaitingStable, Connect или Health по таймеру 1 с; интервалы повтора 5, 10, 20, 40, 60 с.
-- **More Information:** REQ-FUNC-009, REQ-FUNC-010.
+- **Representation:** состояния Отключено → Подбор → Применение → Подключено → Ожидание сети → Ожидание стабильности → Применение; ошибка применения → Восстановление → Отключено. Policy вычисляет действие None, WaitingNetwork, WaitingStable, Connect или Health по таймеру 1 с; интервалы повтора 5, 10, 20, 40, 60 с. Модель UML 2.5: [03-state.puml](uml/03-state.puml).
+
+![VIEW-07 Диаграмма состояний UML](diagrams/08-state-uml.png)
+
+- **More Information:** REQ-FUNC-009, REQ-FUNC-010, ADR-0006.
 
 - **ID:** VIEW-08-concurrency
 - **Title:** Потоки и синхронизация
@@ -234,11 +250,12 @@
 - **ID:** VIEW-09-deployment
 - **Title:** Развёртывание
 - **Viewpoint:** Deployment
-- **Representation:** переносимая папка MurikDNS с Qt DLL на ПК пользователя, данные в %LOCALAPPDATA%, связь с провайдерами и сервисами через Интернет.
+- **Representation:** 3D-узел `«device» ПК пользователя (Windows 11 x64)` с `«executionEnvironment» OS Windows 11 / WinAPI + Qt 6.7 Runtime`, переносимый артефакт `MurikDNS.zip` (`MurikDNS.exe` с манифестом `requireAdministrator`, материализующий `«manifest»` компоненты `PresentationUI`, `MurikCore`, `WindowsPlatform`), каталог данных `%LOCALAPPDATA%\WebShiftDnsSwitcher` и каналы связи с внешними узлами (`15 DNS-провайдеров`, `Проверяемые сервисы`). Исходник UML 2.5: [uml-deployment-diagram.puml](diagrams/uml-deployment-diagram.puml).
 
 ![VIEW-09 Развёртывание](diagrams/05-deployment.png)
+![VIEW-09 Развёртывание UML 2.5](diagrams/uml-deployment-diagram.png)
 
-- **More Information:** REQ-INST-001, REQ-COMP-001.
+- **More Information:** REQ-INST-001, REQ-COMP-001, ADR-0008.
 
 ### 3.10 Системные функциональные требования
 
@@ -282,7 +299,11 @@
 - **ID:** ADR-0002 — [Хранение в JSON с атомарной записью](../adr/0002-json-storage-atomic-write.md); принято 16.11.2026.
 - **ID:** ADR-0003 — [Единый HTTPS-клиент с закреплённым IP для DoH и проверки сервисов](../adr/0003-pinned-https-probe.md); принято 17.11.2026.
 - **ID:** ADR-0004 — [Интерфейс на стандартных Qt Widgets, QSS и model/view](../adr/0004-qt-widgets-qss-model-view.md); принято 17.11.2026.
-- **ID:** ADR-0005 — [F-10 поверх каталога профилей и подключение Junior](../adr/0005-f10-on-profile-catalog-junior.md); принято 18.11.2026.
+- **ID:** ADR-0005 — [F-10 поверх каталога профилей и подключение Junior](../adr/0005-f10-on-profile-catalog-junior.md); принято 01.12.2026.
+- **ID:** ADR-0006 — [Моделирование динамического поведения в UML 2.5 и сквозные связи диаграмм](../adr/0006-uml-dynamic-behavior-modeling.md); принято 01.12.2026.
+- **ID:** ADR-0006 — [Механизмы построения диаграммы классов UML 2.5 и выбор типов связей](../adr/0006-uml-class-structure-and-relations.md); принято 01.12.2026.
+- **ID:** ADR-0007 — [Механизмы декомпозиции компонентов, портов и коннекторов UML 2.5](../adr/0007-uml-component-interfaces-and-ports.md); принято 01.12.2026.
+- **ID:** ADR-0008 — [Физическая архитектура развёртывания, артефакты и отношения материализации](../adr/0008-uml-deployment-artifacts-and-manifestation.md); принято 01.12.2026.
 
 ---
 
