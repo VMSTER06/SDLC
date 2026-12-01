@@ -1,0 +1,43 @@
+@startuml uml-deployment-diagram
+title Диаграмма развёртывания ПО Murik DNS 3.1 (UML 2.5)
+
+node "ПК пользователя (Windows 11 x64)" <<device>> {
+  node "OS Windows 11 / WinAPI + Qt 6.7 Runtime" <<executionEnvironment>> {
+    artifact "MurikDNS.zip (Portable)" <<artifact>> {
+      artifact "MurikDNS.exe\n(manifest: requireAdministrator)" <<artifact>> as exe
+      folder "platforms/" <<folder>> {
+        file "qwindows.dll" <<library>>
+      }
+      folder "tls/" <<folder>> {
+        file "qschannelbackend.dll" <<library>>
+      }
+      file "Qt6Core.dll, Qt6Widgets.dll" <<library>>
+      file "profiles.json (15 DNS)" <<file>>
+      file "THIRD-PARTY.txt" <<file>>
+    }
+
+    artifact "%LOCALAPPDATA%\\WebShiftDnsSwitcher" <<artifact>> as appdata {
+      file "preferences.json" <<file>>
+      file "connection-state.json" <<file>>
+      file "benchmarks.json" <<file>>
+      file "user-profiles.json" <<file>>
+      file "murik.log" <<file>>
+    }
+
+    component "PresentationUI" <<component>> as comp_ui
+    component "MurikCore" <<component>> as comp_core
+    component "WindowsPlatform" <<component>> as comp_plat
+
+    exe ..> comp_ui : <<manifest>>
+    exe ..> comp_core : <<manifest>>
+    exe ..> comp_plat : <<manifest>>
+    exe <--> appdata : R/W (QSaveFile)
+  }
+}
+
+node "15 DNS-провайдеров" <<device>> as dns_nodes
+node "Проверяемые сервисы\n(chatgpt.com, claude.ai, F-10)" <<device>> as svc_nodes
+
+"ПК пользователя (Windows 11 x64)" -- dns_nodes : <<UDP 53 / DoH HTTPS 443 / ICMP>>
+"ПК пользователя (Windows 11 x64)" -- svc_nodes : <<HTTPS 443 GET /cdn-cgi/trace>>
+@enduml

@@ -1,0 +1,82 @@
+@startuml uml-component-diagram
+skinparam componentStyle uml2
+title Диаграмма компонентов ПО Murik DNS 3.1 (UML 2.5)
+
+component "PresentationUI" <<subsystem>> {
+  port " " as p_ui_in
+  port " " as p_ui_ctrl
+  port " " as p_ui_bench
+  port " " as p_ui_cat
+
+  component ":Window" as c_win
+  component ":ProfileEditor" as c_ped
+  component ":TrayIcon" as c_tray
+
+  c_win ..> c_ped : <<use>>
+  c_tray ..> c_win : <<use>>
+}
+
+component "MurikCore" <<subsystem>> {
+  port " " as p_core_ctrl
+  port " " as p_core_bench
+  port " " as p_core_cat
+  port " " as p_core_net
+  port " " as p_core_probe
+  port " " as p_core_sched
+
+  component ":Engine" as c_eng
+  component ":Benchmarks" as c_bmk
+  component ":Policy" as c_pol
+  component ":ProfileCatalog" as c_cat
+  component ":Storage" as c_sto
+
+  interface IStorage
+  c_sto -up- IStorage
+  c_eng ..> IStorage
+  c_bmk ..> IStorage
+  c_cat ..> IStorage
+  c_pol ..> c_eng : commands
+}
+
+component "WindowsPlatform" <<subsystem>> {
+  port " " as p_plat_net
+  port " " as p_plat_probe
+  port " " as p_plat_sched
+
+  component ":WindowsNetwork" as c_wnet
+  component ":NativeProbe" as c_nprobe
+  component ":TaskScheduler" as c_sched
+}
+
+interface IDnsControl
+interface IBenchmark
+interface IProfileCatalog
+interface INetwork
+interface IProbe
+interface IScheduler
+
+p_core_ctrl - IDnsControl
+p_ui_ctrl ..> IDnsControl
+
+p_core_bench - IBenchmark
+p_ui_bench ..> IBenchmark
+
+p_core_cat - IProfileCatalog
+p_ui_cat ..> IProfileCatalog
+
+p_plat_net - INetwork
+p_core_net ..> INetwork
+
+p_plat_probe - IProbe
+p_core_probe ..> IProbe
+
+p_plat_sched - IScheduler
+p_core_sched ..> IScheduler
+
+component "Qt 6 (Core, Widgets, Concurrent)" <<component>> as qt6
+component "Windows OS (IP Helper, Schannel, netsh, COM)" <<component>> as winos
+
+PresentationUI ..> qt6 : <<use>>
+MurikCore ..> qt6 : <<use>>
+WindowsPlatform ..> winos : <<use>>
+@enduml

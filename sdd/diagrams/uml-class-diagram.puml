@@ -1,0 +1,264 @@
+@startuml uml-class-diagram
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+title Диаграмма классов ПО Murik DNS 3.1 (UML 2.5)
+
+package "Presentation Layer (Qt 6 Widgets)" {
+  class QWidget
+  class QDialog
+  class QStyledItemDelegate
+
+  class Window <<final>> {
+    - store : Storage&
+    - network : Network&
+    - probe : Probe&
+    - engine : Engine
+    - benchmarks : Benchmarks
+    - policy : Policy
+    - preferences : Preferences
+    - state : State
+    - cancel : Cancel
+    --
+    + <<create>> Window(s : Storage&, n : Network&, p : Probe&)
+    + ready() : bool
+    + idle() : bool
+    - pickBest() : void
+    - connectSelected(auto : bool) : void
+    - restore() : void
+  }
+
+  class ProfileEditor <<final>> {
+    - catalog : ProfileCatalog&
+    - probe : Probe&
+    --
+    + <<create>> ProfileEditor(c : ProfileCatalog&, p : Probe&)
+    + addProfile(p : Profile) : bool
+    + editProfile(name : QString, p : Profile) : bool
+    + removeProfile(name : QString) : bool
+    + testProfile(p : Profile) : ProbeReply
+    + importFile(path : QString) : int
+    + exportFile(path : QString) : bool
+  }
+
+  class CheckDelegate <<final>> {
+    + colors : Palette
+    --
+    + <<create>> CheckDelegate(p : QObject*)
+    + paint(p : QPainter*, opt : QStyleOptionViewItem&, idx : QModelIndex&) : void
+    + editorEvent(e : QEvent*, m : QAbstractItemModel*, opt : QStyleOptionViewItem&, idx : QModelIndex&) : bool
+  }
+
+  Window --|> QWidget
+  ProfileEditor --|> QDialog
+  CheckDelegate --|> QStyledItemDelegate
+  Window *-- "1" CheckDelegate : -checks
+  Window ..> ProfileEditor : <<use>>
+}
+
+package "Core Layer (murik::core)" {
+  class "std::runtime_error" as StdRuntimeError
+  class Error {
+    + <<create>> Error(s : QString)
+  }
+  class Canceled {
+    + <<create>> Canceled()
+  }
+  Error --|> StdRuntimeError
+  Canceled --|> Error
+
+  interface Network <<interface>> {
+    + supportsDoh() : bool
+    + adapters() : vector<Adapter>
+    + dns(guid : QString) : QStringList
+    + ipv6(a : Adapter) : bool
+    + setDns(a : Adapter, servers : QStringList, auto : bool) : void
+    + setIpv6(a : Adapter, enabled : bool) : void
+    + captureDoh(address : QString) : Doh
+    + setDoh(d : Doh) : void
+    + flush() : void
+    + capture(a : Adapter) : Backup
+  }
+
+  interface Probe <<interface>> {
+    + check(p : Profile, doh : bool, https : bool, host : QString, c : Cancel, deadline : qint64) : ProbeReply
+  }
+
+  class Engine {
+    - store : Storage&
+    - network : Network&
+    - probe : Probe&
+    - gate : std::mutex
+    - current : State
+    --
+    + <<create>> Engine(s : Storage&, n : Network&, p : Probe&)
+    + read() : State
+    + snapshot() : State
+    + connect(a : Adapter, prefs : Preferences&, c : Cancel) : QString
+    + restore() : QString
+    - restoreAdapter(a : Adapter, b : Backup) : void
+  }
+
+  class Benchmarks {
+    - store : Storage&
+    - probe : Probe&
+    --
+    + {static} rank(results : vector<Measurement>&, excluded : QStringList&) : vector<Measurement>
+    + run(a : Adapter, prefs : Preferences&, doh : bool, c : Cancel) : BenchmarkRun
+    + remembered(a : Adapter) : optional<BenchmarkRun>
+    + remember(run : BenchmarkRun&) : void
+  }
+
+  class Policy {
+    + settings : Preferences
+    - failures : int
+    - nextAttempt : qint64
+    - nextHealth : qint64
+    --
+    + arm(prefs : Preferences&, now : qint64) : void
+    + evaluate(adapters : vector<Adapter>&, up : bool, now : qint64) : Decision
+    + succeeded(a : Adapter&, now : qint64) : void
+    + failed(now : qint64) : void
+  }
+
+  enum AutoAction <<enumeration>> {
+    None
+    WaitingNetwork
+    WaitingStable
+    Connect
+    Health
+  }
+
+  class Decision <<struct>> {
+    + action : AutoAction
+    + adapter : optional<Adapter>
+  }
+
+  class Storage {
+    + root : QString
+    --
+    + <<create>> Storage(dir : QString)
+    + {static} read(path : QString) : QJsonObject
+    + {static} write(path : QString, data : QJsonObject) : void
+    + preferences() : Preferences
+    + save(p : Preferences&) : void
+    + state() : State
+    + save(s : State&) : void
+    + log(s : QString) : void
+  }
+
+  class ProfileCatalog {
+    - items : vector<Profile>
+    --
+    + loadDefaults() : void
+    + loadUser(path : QString) : void
+    + all() : vector<Profile>
+    + find(name : QString) : Profile*
+  }
+
+  class State <<struct>> {
+    + active : bool
+    + profile : QString
+    + guid : QString
+    + adapters : vector<Backup>
+    + doh : vector<Doh>
+    --
+    + {static} fromJson(o : QJsonObject&) : State
+    + json() : QJsonObject
+    + validate() : void
+  }
+
+  class Backup <<struct>> {
+    + guid : QString
+    + wasStatic : bool
+    + servers : QStringList
+    + ipv6 : optional<bool>
+  }
+
+  class Doh <<struct>> {
+    + address : QString
+    + endpoint : QString
+    + had : bool
+  }
+
+  class Profile <<struct>> {
+    + name : QString
+    + addresses : QStringList
+    + doh : QString
+    --
+    + contains(ip : QString) : bool
+  }
+
+  class ServiceList <<struct>> {
+    + hosts : QStringList
+    + maxHosts : int = 5
+  }
+
+  class BenchmarkRun <<struct>> {
+    + network : QString
+    + checkedAt : QString
+    + results : vector<Measurement>
+  }
+
+  class Measurement <<struct>> {
+    + profile : QString
+    + dnsOk : bool
+    + score() : double
+    + usable() : bool
+  }
+
+  class Adapter <<struct>> {
+    + guid : QString
+    + name : QString
+    + up : bool
+    + networkKey() : QString
+  }
+
+  Window *-- "1" Engine : -engine
+  Window *-- "1" Benchmarks : -benchmarks
+  Window *-- "1" Policy : -policy
+  Window *-- "1" State : -state
+
+  Engine *-- "1" State : -current
+  State *-- "0..*" Backup : +adapters
+  State *-- "0..*" Doh : +doh
+  BenchmarkRun *-- "0..*" Measurement : +results
+
+  Engine o-- "1" Storage : -store
+  Engine o-- "1" Network : -network
+  Engine o-- "1" Probe : -probe
+  Benchmarks o-- "1" Storage : -store
+  Benchmarks o-- "1" Probe : -probe
+  ProfileCatalog o-- "1..*" Profile : -items
+
+  Engine ..> Adapter : <<use>>
+  Benchmarks ..> ServiceList : <<use>>
+  Benchmarks ..> BenchmarkRun : <<use>>
+  Policy ..> Decision : <<use>>
+  Decision ..> AutoAction : <<use>>
+}
+
+package "Platform Layer (Windows Adapters)" {
+  class WindowsNetwork <<final>> {
+    + supportsDoh() : bool
+    + adapters() : vector<Adapter>
+    + setDns(a : Adapter, servers : QStringList, auto : bool) : void
+    + setDoh(d : Doh) : void
+    + flush() : void
+  }
+  class NativeProbe <<final>> {
+    + check(p : Profile, doh : bool, https : bool, host : QString, c : Cancel, deadline : qint64) : ProbeReply
+  }
+  class FakeNetwork <<test>> {
+    + adapters() : vector<Adapter>
+    + setDns(a : Adapter, servers : QStringList, auto : bool) : void
+  }
+  class FakeProbe <<test>> {
+    + check(p : Profile, doh : bool, https : bool, host : QString, c : Cancel, deadline : qint64) : ProbeReply
+  }
+
+  WindowsNetwork ..|> Network
+  FakeNetwork ..|> Network
+  NativeProbe ..|> Probe
+  FakeProbe ..|> Probe
+}
+@enduml
