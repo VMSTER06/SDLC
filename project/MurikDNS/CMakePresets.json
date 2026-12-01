@@ -2,18 +2,17 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "x64-debug",
-      "displayName": "x64 Debug (MSVC, Qt 6.7.3)",
+      "name": "mingw64-release",
+      "displayName": "MinGW64 Release (GCC, Qt 6)",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build",
-      "architecture": { "value": "x64", "strategy": "external" },
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_PREFIX_PATH": "E:/Qt/6.7.3/msvc2019_64"
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "C:/msys64/mingw64/bin/g++.exe"
       }
     }
   ],
   "buildPresets": [
-    { "name": "x64-debug", "configurePreset": "x64-debug" }
+    { "name": "mingw64-release", "configurePreset": "mingw64-release" }
   ]
 }
