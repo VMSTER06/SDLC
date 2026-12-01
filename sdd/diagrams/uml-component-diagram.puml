@@ -3,10 +3,10 @@ skinparam componentStyle uml2
 title Диаграмма компонентов ПО Murik DNS 3.1 (UML 2.5)
 
 component "PresentationUI" <<subsystem>> {
-  port " " as p_ui_in
   port " " as p_ui_ctrl
   port " " as p_ui_bench
   port " " as p_ui_cat
+  port " " as p_ui_pol
 
   component ":Window" as c_win
   component ":ProfileEditor" as c_ped
@@ -14,12 +14,18 @@ component "PresentationUI" <<subsystem>> {
 
   c_win ..> c_ped : <<use>>
   c_tray ..> c_win : <<use>>
+
+  c_win --> p_ui_ctrl : <<delegate>>
+  c_win --> p_ui_bench : <<delegate>>
+  c_ped --> p_ui_cat : <<delegate>>
+  c_tray --> p_ui_pol : <<delegate>>
 }
 
 component "MurikCore" <<subsystem>> {
   port " " as p_core_ctrl
   port " " as p_core_bench
   port " " as p_core_cat
+  port " " as p_core_pol
   port " " as p_core_net
   port " " as p_core_probe
   port " " as p_core_sched
@@ -29,6 +35,14 @@ component "MurikCore" <<subsystem>> {
   component ":Policy" as c_pol
   component ":ProfileCatalog" as c_cat
   component ":Storage" as c_sto
+
+  p_core_ctrl --> c_eng : <<delegate>>
+  p_core_bench --> c_bmk : <<delegate>>
+  p_core_cat --> c_cat : <<delegate>>
+  p_core_pol --> c_pol : <<delegate>>
+  c_eng --> p_core_net : <<delegate>>
+  c_bmk --> p_core_probe : <<delegate>>
+  c_pol --> p_core_sched : <<delegate>>
 
   interface IStorage
   c_sto -up- IStorage
@@ -45,12 +59,17 @@ component "WindowsPlatform" <<subsystem>> {
 
   component ":WindowsNetwork" as c_wnet
   component ":NativeProbe" as c_nprobe
-  component ":TaskScheduler" as c_sched
+  component ":TaskScheduler & Log" as c_sched
+
+  p_plat_net --> c_wnet : <<delegate>>
+  p_plat_probe --> c_nprobe : <<delegate>>
+  p_plat_sched --> c_sched : <<delegate>>
 }
 
 interface IDnsControl
 interface IBenchmark
 interface IProfileCatalog
+interface IPolicyEvents
 interface INetwork
 interface IProbe
 interface IScheduler
@@ -63,6 +82,9 @@ p_ui_bench ..> IBenchmark
 
 p_core_cat - IProfileCatalog
 p_ui_cat ..> IProfileCatalog
+
+p_core_pol - IPolicyEvents
+p_ui_pol ..> IPolicyEvents
 
 p_plat_net - INetwork
 p_core_net ..> INetwork

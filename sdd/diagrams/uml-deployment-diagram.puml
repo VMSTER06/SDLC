@@ -11,7 +11,7 @@ node "ПК пользователя (Windows 11 x64)" <<device>> {
       folder "tls/" <<folder>> {
         file "qschannelbackend.dll" <<library>>
       }
-      file "Qt6Core.dll, Qt6Widgets.dll" <<library>>
+      file "Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll,\nQt6Network.dll, Qt6Concurrent.dll" <<library>>
       file "profiles.json (15 DNS)" <<file>>
       file "THIRD-PARTY.txt" <<file>>
     }
@@ -21,6 +21,8 @@ node "ПК пользователя (Windows 11 x64)" <<device>> {
       file "connection-state.json" <<file>>
       file "benchmarks.json" <<file>>
       file "user-profiles.json" <<file>>
+      folder "pending/" <<folder>>
+      folder "archive/" <<folder>>
       file "murik.log" <<file>>
     }
 

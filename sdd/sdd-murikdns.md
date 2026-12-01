@@ -190,7 +190,7 @@
 ![VIEW-02 Композиция](diagrams/01-composition.png)
 ![VIEW-02 Компоненты UML 2.5](diagrams/uml-component-diagram.png)
 
-- **More Information:** ADR-0001, ADR-0007.
+- **More Information:** ADR-0001, ADR-0008.
 
 - **ID:** VIEW-03-logical
 - **Title:** Логическая модель классов
@@ -200,7 +200,7 @@
 ![VIEW-03 Классы](diagrams/02-classes.png)
 ![VIEW-03 Классы UML 2.5](diagrams/uml-class-diagram.png)
 
-- **More Information:** REQ-MAINT-001, ADR-0001, ADR-0006.
+- **More Information:** REQ-MAINT-001, ADR-0001, ADR-0007.
 
 - **ID:** VIEW-04-information
 - **Title:** Информационная модель
@@ -255,7 +255,7 @@
 ![VIEW-09 Развёртывание](diagrams/05-deployment.png)
 ![VIEW-09 Развёртывание UML 2.5](diagrams/uml-deployment-diagram.png)
 
-- **More Information:** REQ-INST-001, REQ-COMP-001, ADR-0008.
+- **More Information:** REQ-INST-001, REQ-COMP-001, ADR-0009.
 
 ### 3.10 Системные функциональные требования
 
