@@ -1,0 +1,48 @@
+@startuml
+title Диаграмма вариантов использования ПО Murik DNS 3.1
+
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Обычный пользователь" as User
+actor "Опытный пользователь" as PowerUser
+actor "ОС Windows\n(Таймер / Сеть)" as WinOS
+actor "DNS-провайдеры\nи сервисы" as ExtDNS
+
+PowerUser --|> User
+
+rectangle "Murik DNS 3.1" {
+    usecase "ВИ-1: Подобрать и\nподключить DNS" as UC1
+    usecase "ВИ-2: Выбрать профиль\nи адаптер вручную" as UC2
+    usecase "ВИ-3: Отключить DNS\nи восстановить сеть" as UC3
+    usecase "ВИ-4: Исключить\nпрофили из подбора" as UC4
+    usecase "ВИ-5: Настроить автозапуск\nи работу в трее" as UC5
+    usecase "ВИ-6: Восстановить подключение\nпосле смены сети" as UC6
+    usecase "ВИ-7: Управлять своими\nпрофилями и сервисами (F-10)" as UC7
+
+    usecase "Проверить доступность\nDNS и сервисов" as UC_Probe
+    usecase "Сохранить снимок\nисходных настроек (Backup)" as UC_Backup
+    usecase "Выполнить безопасный\nоткат при ошибке" as UC_Rollback
+}
+
+User --> UC1
+User --> UC3
+PowerUser --> UC2
+PowerUser --> UC4
+PowerUser --> UC5
+PowerUser --> UC7
+WinOS --> UC6
+
+UC1 ..> UC_Probe : <<include>>
+UC1 ..> UC_Backup : <<include>>
+UC2 ..> UC_Backup : <<include>>
+UC6 ..> UC_Backup : <<include>>
+UC_Rollback ..> UC1 : <<extend>>
+UC_Rollback ..> UC2 : <<extend>>
+
+UC_Probe --> ExtDNS
+UC1 --> WinOS
+UC2 --> WinOS
+UC3 --> WinOS
+@enduml

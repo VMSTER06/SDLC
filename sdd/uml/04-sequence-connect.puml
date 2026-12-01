@@ -1,0 +1,97 @@
+@startuml
+title sd Engine::connect — подключение DNS-профиля с откатом (core.cpp:398-503)
+
+mainframe **sd** Engine::connect(chosen, p, cancel)
+
+participant ":Window" as Win
+participant ":Engine" as Eng
+participant ":Probe" as Prb
+participant ":Network" as Net
+participant ":Storage" as Stg
+
+[-> Win : **Начало**: запуск подключения\n(QtConcurrent)
+activate Win
+
+Win -> Eng : connect(chosen, p, cancel)
+activate Eng
+
+Eng -> Eng : std::lock_guard(gate)\nfindProfile(p.profile)
+
+Eng -> Prb : check(selected, supportsDoh, false,\n"chatgpt.com", cancel, clockMs()+8000)\n{<= 8000ms}
+activate Prb
+Prb --> Eng : reply : ProbeReply
+deactivate Prb
+
+Eng -> Eng : checkCancel(cancel)
+
+Eng -> Net : adapters()
+activate Net
+Net --> Eng : all : vector<Adapter>
+deactivate Net
+
+Eng -> Stg : state()
+activate Stg
+Stg --> Eng : current : State
+deactivate Stg
+
+Eng -> Net : capture(a)
+activate Net
+Net --> Eng : rollback : Backup
+deactivate Net
+
+opt network.supportsDoh() == true
+    Eng -> Net : captureDoh(reply.server)
+    activate Net
+    Net --> Eng : rollbackDoh : Doh
+    deactivate Net
+    Eng -> Net : globalDoh()
+    activate Net
+    Net --> Eng : rollbackGlobal : QString
+    deactivate Net
+end
+
+alt original == current.adapters.end()
+    Eng -> Stg : pending(a.guid)
+    activate Stg
+    Stg --> Eng : pending : optional<State>
+    deactivate Stg
+end
+
+Eng -> Stg : save(current) [атомарно до изменений]
+activate Stg
+Stg --> Eng : ok
+deactivate Stg
+
+alt применение настроек успешно (try)
+    opt network.supportsDoh()
+        Eng -> Net : setGlobalDoh("yes")
+        Eng -> Net : setDoh(reply.server, f->doh)
+    end
+    Eng -> Net : setDns(a, {reply.server}, false)
+    activate Net
+    Eng -> Net : setIpv6(a, !p.ipv4Only)
+    Eng -> Net : flush()
+    Net --> Eng : ok
+    deactivate Net
+
+    loop для каждого прежнего адаптера b != a
+        ref over Eng, Net : restoreAdapter(*old, b)
+        Eng -> Stg : save(current)
+    end
+
+    Eng -> Stg : save(current)
+    Eng --> Win : "Подключено: " + f->name + " · " + a.name
+else ошибка применения (catch std::exception)
+    ref over Eng, Net : restoreAdapter(a, rollback)
+    opt rollbackDoh / rollbackGlobal заданы
+        Eng -> Net : setDoh(*rollbackDoh)
+        Eng -> Net : setGlobalDoh(*rollbackGlobal)
+    end
+    Eng -> Stg : save(current) [откат State]
+    Eng --> Win : <<exception>> throw Error("Не удалось настроить DNS...")
+end
+
+deactivate Eng
+[<-- Win : **Конец**: обновление UI / уведомление
+deactivate Win
+@enduml
