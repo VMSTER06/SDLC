@@ -130,7 +130,7 @@
 
 #### 2.2.5 Структура {#225-structure}
 
-**Не используется**: внутренняя структура компонентов полностью видна в VIEW-02 и VIEW-03, составных частей с портами нет.
+**Адресует**: внутреннюю декомпозицию подсистем `PresentationUI`, `MurikCore` и `WindowsPlatform` с граничными портами, требуемыми/предоставляемыми интерфейсами и коннекторами делегирования. **Язык**: диаграмма компонентов UML 2.5. **Применение**: VIEW-02 (ADR-0008).
 
 #### 2.2.6 Зависимости {#226-dependency}
 
@@ -205,7 +205,7 @@
 - **ID:** VIEW-04-information
 - **Title:** Информационная модель
 - **Viewpoint:** Information
-- **Representation:** файлы preferences.json, connection-state.json, benchmarks.json, pending/, archive/, murik.log в %LOCALAPPDATA%\WebShiftDnsSwitcher и ресурс profiles.json; новый файл user-profiles.json.
+- **Representation:** файлы preferences.json, connection-state.json, benchmarks.json, history/ (архив), pending/ (legacy), smartdns-native.log (целевой журнал murik.log в F-09) в %LOCALAPPDATA%\WebShiftDnsSwitcher и ресурс profiles.json; новый файл user-profiles.json (F-10).
 
 ![VIEW-04 Данные](diagrams/03-information.png)
 
@@ -235,7 +235,7 @@
 - **ID:** VIEW-07-state
 - **Title:** Состояния подключения и автомат Policy
 - **Viewpoint:** State Dynamics
-- **Representation:** состояния Отключено → Подбор → Применение → Подключено → Ожидание сети → Ожидание стабильности → Применение; ошибка применения → Восстановление → Отключено. Policy вычисляет действие None, WaitingNetwork, WaitingStable, Connect или Health по таймеру 1 с; интервалы повтора 5, 10, 20, 40, 60 с. Модель UML 2.5: [03-state.puml](uml/03-state.puml).
+- **Representation:** состояния Отключено → Подбор → Применение → Подключено → Ожидание сети → Ожидание стабильности → Применение; ошибка применения → Восстановление → Отключено. Policy вычисляет действие None, WaitingNetwork, WaitingStable, Connect или Health по таймеру 3 с (в Window); интервалы повтора 5, 10, 20, 40, 60 с. Модель UML 2.5: [03-state.puml](uml/03-state.puml).
 
 ![VIEW-07 Диаграмма состояний UML](diagrams/08-state-uml.png)
 
@@ -250,7 +250,7 @@
 - **ID:** VIEW-09-deployment
 - **Title:** Развёртывание
 - **Viewpoint:** Deployment
-- **Representation:** 3D-узел `«device» ПК пользователя (Windows 11 x64)` с `«executionEnvironment» OS Windows 11 / WinAPI + Qt 6.7 Runtime`, переносимый артефакт `MurikDNS.zip` (`MurikDNS.exe` с манифестом `requireAdministrator`, материализующий `«manifest»` компоненты `PresentationUI`, `MurikCore`, `WindowsPlatform`), каталог данных `%LOCALAPPDATA%\WebShiftDnsSwitcher` и каналы связи с внешними узлами (`15 DNS-провайдеров`, `Проверяемые сервисы`). Исходник UML 2.5: [uml-deployment-diagram.puml](diagrams/uml-deployment-diagram.puml).
+- **Representation:** 3D-узел `«device» ПК пользователя (Windows 11 x64)` с `«executionEnvironment» OS Windows 11 / WinAPI + Qt 6 Runtime`, переносимый артефакт `MurikDNS.zip` (`MurikDNS.exe` с манифестом `requireAdministrator` и встроенным ресурсом `profiles.json`, материализующий `«manifest»` компоненты `PresentationUI`, `MurikCore`, `WindowsPlatform`), каталог данных `%LOCALAPPDATA%\WebShiftDnsSwitcher` и каналы связи с внешними узлами (`15 DNS-провайдеров`, `Проверяемые сервисы`). Исходник UML 2.5: [uml-deployment-diagram.puml](diagrams/uml-deployment-diagram.puml).
 
 ![VIEW-09 Развёртывание](diagrams/05-deployment.png)
 ![VIEW-09 Развёртывание UML 2.5](diagrams/uml-deployment-diagram.png)
@@ -271,9 +271,9 @@
 | SYS-FUNC-008 | Core | Каталог профилей загружает 15 профилей из ресурса profiles.json и пользовательские профили из user-profiles.json; профиль с некорректным IPv4-адресом или URL DoH отвергается при загрузке | REQ-INT-005, REQ-REUSE-001, REQ-FUNC-018 | 10 – Highest (Foundation) |
 | SYS-FUNC-009 | UI / Core, F-10 | Диалог ProfileEditor добавляет, изменяет и удаляет собственные профили: проверка IPv4 и шаблона DoH, пробная проверка профиля перед сохранением, импорт и экспорт файла профилей | REQ-FUNC-018 | 15 – Critical (User Profiles) |
 | SYS-FUNC-010 | Core / UI, F-10 | Список проверяемых сервисов ServiceList (по умолчанию chatgpt.com и claude.ai, не более пяти хостов) хранится в preferences.json и используется Benchmarks при проверке и оценке | REQ-FUNC-017 | 20 – High (Service Coverage) |
-| SYS-UI-001 | UI | Окно Window (1140×820, минимум 1040×700) реализует UI-01 и UI-02: состояние, профиль, адрес и режим; таблица QTableView с делегатом отметки «Исключить», панель «Вручную» | REQ-INT-001…003, REQ-FUNC-006, REQ-FUNC-007 | 20 – High (Workspace) |
+| SYS-UI-001 | UI | Окно Window (1140×820, минимум 1040×700) реализует UI-01 и UI-02: состояние, профиль, адрес и режим; таблица QTableWidget (целевой переход на QTableView) с отметкой «Исключить», панель «Вручную» | REQ-INT-001…003, REQ-FUNC-006, REQ-FUNC-007 | 20 – High (Workspace) |
 | SYS-UI-002 | UI | Значок QSystemTrayIcon с меню «Открыть», «Отключить DNS», «Выход»; закрытие окна скрывает его в трей; уведомление при автоматических действиях | REQ-FUNC-012, REQ-FUNC-016 | 20 – High (Background) |
-| SYS-UI-003 | UI / Platform | Блокировка единственного экземпляра через QLocalServer | REQ-FUNC-015 | 45 – Low-Minimal (Comfort) |
+| SYS-UI-003 | UI / Platform | Блокировка единственного экземпляра через CreateMutexW (целевой переход на QLocalServer) | REQ-FUNC-015 | 45 – Low-Minimal (Comfort) |
 
 ### 3.11 Системные нефункциональные требования
 
@@ -285,9 +285,9 @@
 | SYS-SEC-001 | Security | Манифест requireAdministrator; при отказе в UAC процесс завершается без изменения сети | REQ-SEC-001 | 10 – Highest (Foundation) |
 | SYS-SEC-002 | Security | Запросы проверки не содержат cookies, учётных данных и заголовков пользователя; изменяются только DNS, DoH, IPv6 и задание автозапуска | REQ-SEC-002, REQ-SEC-004 | 15 – Critical (Safety) |
 | SYS-SEC-003 | Security | Архив выпуска собирается из каталога сборки и не содержит файлов %LOCALAPPDATA% | REQ-SEC-003 | 35 – Medium-Low (Delivery) |
-| SYS-REL-001 | Reliability | Все JSON-файлы записываются атомарно (QSaveFile: временный файл и переименование); состояние сохраняется до изменения адаптера | REQ-REL-001, REQ-REL-002 | 10 – Highest (Foundation) |
+| SYS-REL-001 | Reliability | Все JSON-файлы записываются атомарно (Storage::write через ReplaceFileW / целевой QSaveFile); состояние сохраняется до изменения адаптера | REQ-REL-001, REQ-REL-002 | 10 – Highest (Foundation) |
 | SYS-REL-002 | Reliability | Разбор DNS-ответа с проверкой границ и ограничением цепочки указателей сжатия; 20 000 случайных пакетов без сбоя | REQ-REL-003 | 30 – Medium (Quality) |
-| SYS-OBS-001 | Maintainability | Журнал murik.log в каталоге данных: дата, время, операция, текст ошибки; ротация при 1 МБ, хранится три файла | REQ-OBS-001 | 35 – Medium-Low (Delivery) |
+| SYS-OBS-001 | Maintainability | Журнал smartdns-native.log (целевой murik.log в F-09) в каталоге данных: дата, время, операция, текст ошибки; целевая ротация при 1 МБ, 3 файла | REQ-OBS-001 | 35 – Medium-Low (Delivery) |
 | SYS-MAINT-001 | Maintainability | Интерфейсы Network и Probe с тестовыми FakeNetwork и FakeProbe; режимы --self-test, --smoke-test, --tray-lifecycle-test | REQ-MAINT-001, REQ-BUILD-002 | 30 – Medium (Quality) |
 | SYS-DIST-001 | Portability | Переносимая папка (ZIP) для Windows 11 x64: windeployqt, Licenses/, THIRD-PARTY.txt; сборка Build-Cpp.ps1 без предупреждений; чтение данных версии на C# | REQ-INST-001, REQ-INST-002, REQ-COMP-001, REQ-BUILD-001, REQ-PORT-001-3 | 35 – Medium-Low (Delivery) |
 

@@ -2,17 +2,16 @@
 title Диаграмма развёртывания ПО Murik DNS 3.1 (UML 2.5)
 
 node "ПК пользователя (Windows 11 x64)" <<device>> {
-  node "OS Windows 11 / WinAPI + Qt 6.7 Runtime" <<executionEnvironment>> {
+  node "OS Windows 11 / WinAPI + Qt 6 Runtime" <<executionEnvironment>> {
     artifact "MurikDNS.zip (Portable)" <<artifact>> {
-      artifact "MurikDNS.exe\n(manifest: requireAdministrator)" <<artifact>> as exe
+      artifact "MurikDNS.exe\n(manifest: requireAdministrator,\nembedded qrc: profiles.json)" <<artifact>> as exe
       folder "platforms/" <<folder>> {
         file "qwindows.dll" <<library>>
       }
       folder "tls/" <<folder>> {
         file "qschannelbackend.dll" <<library>>
       }
-      file "Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll,\nQt6Network.dll, Qt6Concurrent.dll" <<library>>
-      file "profiles.json (15 DNS)" <<file>>
+      file "Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll,\nQt6Network.dll, Qt6Concurrent.dll, Qt6Test.dll" <<library>>
       file "THIRD-PARTY.txt" <<file>>
     }
 
@@ -20,10 +19,10 @@ node "ПК пользователя (Windows 11 x64)" <<device>> {
       file "preferences.json" <<file>>
       file "connection-state.json" <<file>>
       file "benchmarks.json" <<file>>
-      file "user-profiles.json" <<file>>
+      file "user-profiles.json" <<planned, F-10>>
       folder "pending/" <<folder>>
-      folder "archive/" <<folder>>
-      file "murik.log" <<file>>
+      folder "history/" <<folder>>
+      file "smartdns-native.log\n(целевой: murik.log, F-09)" <<file>>
     }
 
     component "PresentationUI" <<component>> as comp_ui
@@ -33,7 +32,7 @@ node "ПК пользователя (Windows 11 x64)" <<device>> {
     exe ..> comp_ui : <<manifest>>
     exe ..> comp_core : <<manifest>>
     exe ..> comp_plat : <<manifest>>
-    exe <--> appdata : R/W (QSaveFile)
+    exe <--> appdata : R/W (Storage::write:\nReplaceFileW / MoveFileExW)
   }
 }
 

@@ -1,15 +1,19 @@
 ﻿@startuml uml-component-diagram
 skinparam componentStyle uml2
+skinparam nodesep 35
+skinparam ranksep 45
+top to bottom direction
 title Диаграмма компонентов ПО Murik DNS 3.1 (UML 2.5)
 
 component "PresentationUI" <<subsystem>> {
-  port " " as p_ui_ctrl
-  port " " as p_ui_bench
-  port " " as p_ui_cat
-  port " " as p_ui_pol
+  portout " " as p_ui_ctrl
+  portout " " as p_ui_bench
+  portout " " as p_ui_cat
+  portout " " as p_ui_pol
+  portout " " as p_ui_sched
 
   component ":Window" as c_win
-  component ":ProfileEditor" as c_ped
+  component ":ProfileEditor" <<planned, F-10>> as c_ped
   component ":TrayIcon" as c_tray
 
   c_win ..> c_ped : <<use>>
@@ -17,23 +21,35 @@ component "PresentationUI" <<subsystem>> {
 
   c_win --> p_ui_ctrl : <<delegate>>
   c_win --> p_ui_bench : <<delegate>>
+  c_win --> p_ui_pol : <<delegate>>
+  c_win --> p_ui_sched : <<delegate>>
   c_ped --> p_ui_cat : <<delegate>>
-  c_tray --> p_ui_pol : <<delegate>>
 }
 
+interface IDnsControl
+interface IBenchmark
+interface IProfileCatalog
+interface IPolicyEvents
+interface IScheduler
+
+p_ui_ctrl ..down..> IDnsControl
+p_ui_bench ..down..> IBenchmark
+p_ui_cat ..down..> IProfileCatalog
+p_ui_pol ..down..> IPolicyEvents
+p_ui_sched ..down..> IScheduler
+
 component "MurikCore" <<subsystem>> {
-  port " " as p_core_ctrl
-  port " " as p_core_bench
-  port " " as p_core_cat
-  port " " as p_core_pol
-  port " " as p_core_net
-  port " " as p_core_probe
-  port " " as p_core_sched
+  portin " " as p_core_ctrl
+  portin " " as p_core_bench
+  portin " " as p_core_cat
+  portin " " as p_core_pol
+  portout " " as p_core_net
+  portout " " as p_core_probe
 
   component ":Engine" as c_eng
   component ":Benchmarks" as c_bmk
   component ":Policy" as c_pol
-  component ":ProfileCatalog" as c_cat
+  component ":ProfileCatalog" <<planned, F-10>> as c_cat
   component ":Storage" as c_sto
 
   p_core_ctrl --> c_eng : <<delegate>>
@@ -42,20 +58,29 @@ component "MurikCore" <<subsystem>> {
   p_core_pol --> c_pol : <<delegate>>
   c_eng --> p_core_net : <<delegate>>
   c_bmk --> p_core_probe : <<delegate>>
-  c_pol --> p_core_sched : <<delegate>>
 
   interface IStorage
   c_sto -up- IStorage
   c_eng ..> IStorage
   c_bmk ..> IStorage
   c_cat ..> IStorage
-  c_pol ..> c_eng : commands
 }
 
+IDnsControl -down- p_core_ctrl
+IBenchmark -down- p_core_bench
+IProfileCatalog -down- p_core_cat
+IPolicyEvents -down- p_core_pol
+
+interface INetwork
+interface IProbe
+
+p_core_net ..down..> INetwork
+p_core_probe ..down..> IProbe
+
 component "WindowsPlatform" <<subsystem>> {
-  port " " as p_plat_net
-  port " " as p_plat_probe
-  port " " as p_plat_sched
+  portin " " as p_plat_net
+  portin " " as p_plat_probe
+  portin " " as p_plat_sched
 
   component ":WindowsNetwork" as c_wnet
   component ":NativeProbe" as c_nprobe
@@ -66,39 +91,15 @@ component "WindowsPlatform" <<subsystem>> {
   p_plat_sched --> c_sched : <<delegate>>
 }
 
-interface IDnsControl
-interface IBenchmark
-interface IProfileCatalog
-interface IPolicyEvents
-interface INetwork
-interface IProbe
-interface IScheduler
+INetwork -down- p_plat_net
+IProbe -down- p_plat_probe
+IScheduler -down- p_plat_sched
 
-p_core_ctrl - IDnsControl
-p_ui_ctrl ..> IDnsControl
+component "Qt 6 (Core, Gui, Widgets, Network, Concurrent, Test)" <<component>> as qt6
+component "Windows OS (IP Helper, Schannel, netsh, COM/WMI, DnsApi, Winsock2)" <<component>> as winos
 
-p_core_bench - IBenchmark
-p_ui_bench ..> IBenchmark
-
-p_core_cat - IProfileCatalog
-p_ui_cat ..> IProfileCatalog
-
-p_core_pol - IPolicyEvents
-p_ui_pol ..> IPolicyEvents
-
-p_plat_net - INetwork
-p_core_net ..> INetwork
-
-p_plat_probe - IProbe
-p_core_probe ..> IProbe
-
-p_plat_sched - IScheduler
-p_core_sched ..> IScheduler
-
-component "Qt 6 (Core, Widgets, Concurrent)" <<component>> as qt6
-component "Windows OS (IP Helper, Schannel, netsh, COM)" <<component>> as winos
-
-PresentationUI ..> qt6 : <<use>>
-MurikCore ..> qt6 : <<use>>
-WindowsPlatform ..> winos : <<use>>
+PresentationUI ..down..> qt6 : <<use>>
+MurikCore ..down..> qt6 : <<use>>
+WindowsPlatform ..down..> qt6 : <<use>>
+WindowsPlatform ..down..> winos : <<use>>
 @enduml

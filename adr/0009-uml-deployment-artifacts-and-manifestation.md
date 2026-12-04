@@ -1,9 +1,9 @@
 ---
 status: accepted
 date: 2026-12-01
-decision-makers: Мурачев В. К. (Исполнитель)
+decision-makers: В. К. Мурачев (Исполнитель)
 consulted: Д. Д. Левшук (Заказчик)
-informed: О. М. Внук (преподаватель)
+informed: О. М. Внук (Преподаватель)
 ---
 
 # ADR-0009. Физическая архитектура развёртывания, артефакты и отношения материализации
@@ -30,9 +30,9 @@ informed: О. М. Внук (преподаватель)
 
 ### Обоснование связей и механизмов построения
 
-1. **Узел и среда выполнения**: клиентский ПК представлен 3D-узлом `«device» ПК пользователя (Windows 11 x64)` с вложенной средой выполнения `«executionEnvironment» OS Windows 11 / WinAPI + Qt 6.7 Runtime`.
-2. **Артефакты и материализация (`«manifest»`)**: главный артефакт `MurikDNS.exe` (внутри `MurikDNS.zip` вместе с плагинами `platforms/`, `tls/`, библиотеками `Qt6*.dll` и ресурсом `profiles.json`) материализует (`«manifest»`) все три логические подсистемы (`PresentationUI`, `MurikCore`, `WindowsPlatform`) в едином статически слинкованном с ядром исполняемом файле. Это упрощает распространение и исключает рассинхронизацию версий DLL ядра.
-3. **Разделение каталога программы и данных**: изменяемые файлы (`preferences.json`, `connection-state.json`, `benchmarks.json`, `user-profiles.json`, `pending/`, `archive/`, `murik.log`) вынесены в отдельный артефакт `%LOCALAPPDATA%\WebShiftDnsSwitcher`, с которым приложение обменивается через `QSaveFile` (R/W). Это позволяет обновлять `MurikDNS.zip` простой заменой папки без потери пользовательских настроек и профилей F-10.
+1. **Узел и среда выполнения**: клиентский ПК представлен 3D-узлом `«device» ПК пользователя (Windows 11 x64)` с вложенной средой выполнения `«executionEnvironment» OS Windows 11 / WinAPI + Qt 6 Runtime`.
+2. **Артефакты и материализация (`«manifest»`)**: главный артефакт `MurikDNS.exe` (внутри `MurikDNS.zip` вместе с плагинами `platforms/`, `tls/`, библиотеками `Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Network.dll`, `Qt6Concurrent.dll`, `Qt6Test.dll` и встроенным через `.qrc` ресурсом `profiles.json`) материализует (`«manifest»`) все три логические подсистемы (`PresentationUI`, `MurikCore`, `WindowsPlatform`) в едином статически слинкованном с ядром исполняемом файле. Это упрощает распространение и исключает рассинхронизацию версий DLL ядра.
+3. **Разделение каталога программы и данных**: изменяемые файлы (`preferences.json`, `connection-state.json`, `benchmarks.json`, планируемый в F-10 `user-profiles.json`, `pending/`, `history/`, журнал `smartdns-native.log` с целевым переходом на `murik.log` в F-09) вынесены в отдельный артефакт `%LOCALAPPDATA%\WebShiftDnsSwitcher`, с которым приложение обменивается атомарно через `Storage::write` (`*.tmp` + `FlushFileBuffers` + `ReplaceFileW` / `MoveFileExW`, целевой переход на `QSaveFile`). Это позволяет обновлять `MurikDNS.zip` простой заменой папки без потери пользовательских настроек и профилей F-10.
 4. **Внешние каналы связи**: показаны ассоциации к внешним узлам `15 DNS-провайдеров` (`«UDP 53 / DoH 443 / ICMP»`) и `Проверяемые сервисы` (`«HTTPS 443 GET /cdn-cgi/trace»`).
 
 ### Последствия

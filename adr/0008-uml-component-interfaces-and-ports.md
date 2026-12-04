@@ -1,9 +1,9 @@
 ---
 status: accepted
 date: 2026-12-01
-decision-makers: Мурачев В. К. (Исполнитель)
+decision-makers: В. К. Мурачев (Исполнитель)
 consulted: Д. Д. Левшук (Заказчик)
-informed: О. М. Внук (преподаватель)
+informed: О. М. Внук (Преподаватель)
 ---
 
 # ADR-0008. Механизмы декомпозиции компонентов, портов и коннекторов UML 2.5
@@ -29,9 +29,9 @@ informed: О. М. Внук (преподаватель)
 
 ### Обоснование связей и механизмов построения
 
-1. **Порты и коннекторы делегирования**: каждая подсистема взаимодействует с внешним миром только через квадратные порты на границе. Внутри подсистемы порт связан коннектором делегирования (сплошная стрелка) с конкретной внутренней частью (`:Window` → порт `PresentationUI` ↔ `IDnsControl` ↔ порт `MurikCore` → `:Engine`, `:ProfileEditor` → `IProfileCatalog` → `:ProfileCatalog`). Это скрывает от внешнего потребителя внутреннюю композицию и позволяет перестраивать части внутри слоя без изменения контракта.
-2. **Коннекторы сборки (ball-and-socket)**: между `PresentationUI` и `MurikCore` определены четыре контракта (`IDnsControl`, `IBenchmark`, `IProfileCatalog`, `IPolicyEvents`), а между `MurikCore` и `WindowsPlatform` — три (`INetwork`, `IProbe`, `IScheduler`). Шар (ball) обозначает сторону, предоставляющую интерфейс, а гнездо (socket) — сторону-потребителя.
-3. **Направленность зависимостей (DIP)**: хотя поток управления идёт сверху вниз (`PresentationUI` → `MurikCore`), интерфейсы `INetwork`, `IProbe` и `IScheduler` принадлежат ядру, а `WindowsPlatform` их реализует (предоставляет). Зависимость `«use»` к `Qt6Widgets` изолирована исключительно в `PresentationUI`.
+1. **Порты и коннекторы делегирования**: каждая подсистема взаимодействует с внешним миром только через квадратные порты на границе. Внутри подсистемы порт связан коннектором делегирования (сплошная стрелка) с конкретной внутренней частью (`:Window` → порт `PresentationUI` ↔ `IDnsControl` ↔ порт `MurikCore` → `:Engine`, `:Window` → `IPolicyEvents` → `:Policy`, `:ProfileEditor` (`«planned, F-10»`) → `IProfileCatalog` → `:ProfileCatalog` (`«planned, F-10»`)). Это скрывает от внешнего потребителя внутреннюю композицию и позволяет перестраивать части внутри слоя без изменения контракта.
+2. **Коннекторы сборки (ball-and-socket)**: между `PresentationUI` и `MurikCore` определены четыре контракта (`IDnsControl`, `IBenchmark`, `IProfileCatalog`, `IPolicyEvents`), между `MurikCore` и `WindowsPlatform` — два (`INetwork`, `IProbe`), а автозапуском (`IScheduler`) напрямую управляет `:Window` из `PresentationUI` через порт к `:TaskScheduler` (`WindowsPlatform`). Шар (ball) обозначает сторону, предоставляющую интерфейс, а гнездо (socket) — сторону-потребителя.
+3. **Направленность зависимостей (DIP)**: хотя поток управления идёт сверху вниз (`PresentationUI` → `MurikCore`), интерфейсы `INetwork` и `IProbe` принадлежат ядру, а `WindowsPlatform` их реализует (предоставляет). Зависимость `«use»` к `Qt 6 (Core, Gui, Widgets, Network, Concurrent, Test)` отражает реальное использование `QtNetwork` в `NativeProbe` и `QtWidgets` исключительно в `PresentationUI`.
 
 ### Последствия
 

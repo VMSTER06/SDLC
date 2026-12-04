@@ -1,4 +1,5 @@
 @startuml uml-class-diagram
+scale max 3200 width
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
 title Диаграмма классов ПО Murik DNS 3.1 (UML 2.5)
@@ -58,6 +59,9 @@ package "Presentation Layer (Qt 6 Widgets)" {
 
 package "Core Layer (murik::core)" {
   class "std::runtime_error" as StdRuntimeError
+  class Cancel <<typedef>> {
+    std::shared_ptr<std::atomic_bool>
+  }
   class Error {
     + <<create>> Error(s : QString)
   }
@@ -176,6 +180,7 @@ package "Core Layer (murik::core)" {
   class Preferences <<struct>> {
     + autoConnect : bool
     + startMinimized : bool
+    + dark : bool
     + ipv4Only : bool
     + autoReconnect : bool
     + followNetwork : bool
@@ -183,6 +188,7 @@ package "Core Layer (murik::core)" {
     + adapterGuid : QString
     + excluded : QStringList
     + preferred : QMap<QString, QString>
+    + extra : QJsonObject
     --
     + {static} fromJson(o : QJsonObject&) : Preferences
     + json() : QJsonObject
@@ -202,6 +208,8 @@ package "Core Layer (murik::core)" {
     + active : bool
     + profile : QString
     + guid : QString
+    + server : QString
+    + global : optional<QString>
     + adapters : vector<Backup>
     + doh : vector<Doh>
     --
@@ -315,4 +323,6 @@ package "Platform Layer (Windows Adapters)" {
   NativeProbe ..|> Probe
   FakeProbe ..|> Probe
 }
+"Presentation Layer (Qt 6 Widgets)" -[hidden]down-> "Core Layer (murik::core)"
+"Core Layer (murik::core)" -[hidden]down-> "Platform Layer (Windows Adapters)"
 @enduml
