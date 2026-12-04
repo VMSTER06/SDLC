@@ -35,6 +35,7 @@ PowerUser --> UC7
 WinOS --> UC6
 
 UC1 ..> UC_Probe : <<include>>
+UC2 ..> UC_Probe : <<include>>
 UC1 ..> UC_Backup : <<include>>
 UC2 ..> UC_Backup : <<include>>
 UC6 ..> UC_Backup : <<include>>
@@ -42,7 +43,5 @@ UC_Rollback ..> UC1 : <<extend>>
 UC_Rollback ..> UC2 : <<extend>>
 
 UC_Probe --> ExtDNS
-UC1 --> WinOS
-UC2 --> WinOS
-UC3 --> WinOS
+UC5 --> WinOS
 @enduml

@@ -1,7 +1,7 @@
 @startuml
 title sd Engine::connect — подключение DNS-профиля с откатом (core.cpp:398-503)
 
-mainframe **sd** Engine::connect(chosen, p, cancel)
+mainframe **sd** Engine::connect(chosen, p, cancel) [core.cpp:398-503]
 
 participant ":Window" as Win
 participant ":Engine" as Eng
@@ -9,29 +9,29 @@ participant ":Probe" as Prb
 participant ":Network" as Net
 participant ":Storage" as Stg
 
-[-> Win : **Начало**: запуск подключения\n(QtConcurrent)
+[-> Win : **НАЧАЛО**: запуск подключения\n(QtConcurrent::run)
 activate Win
 
 Win -> Eng : connect(chosen, p, cancel)
 activate Eng
 
-Eng -> Eng : std::lock_guard(gate)\nfindProfile(p.profile)
+Eng -> Eng : std::lock_guard(gate)\nfindProfile(p.profile) [если !f -> throw Error]
 
 Eng -> Prb : check(selected, supportsDoh, false,\n"chatgpt.com", cancel, clockMs()+8000)\n{<= 8000ms}
 activate Prb
-Prb --> Eng : reply : ProbeReply
+Prb --> Eng : reply : ProbeReply [если !dnsOk -> throw Error]
 deactivate Prb
 
 Eng -> Eng : checkCancel(cancel)
 
 Eng -> Net : adapters()
 activate Net
-Net --> Eng : all : vector<Adapter>
+Net --> Eng : all : vector<Adapter> [проверка up && route]
 deactivate Net
 
 Eng -> Stg : state()
 activate Stg
-Stg --> Eng : current : State
+Stg --> Eng : current : State (before = current)
 deactivate Stg
 
 Eng -> Net : capture(a)
@@ -39,7 +39,7 @@ activate Net
 Net --> Eng : rollback : Backup
 deactivate Net
 
-opt network.supportsDoh() == true
+opt [network.supportsDoh() == true]
     Eng -> Net : captureDoh(reply.server)
     activate Net
     Net --> Eng : rollbackDoh : Doh
@@ -50,10 +50,10 @@ opt network.supportsDoh() == true
     deactivate Net
 end
 
-alt original == current.adapters.end()
+opt [original == current.adapters.end()]
     Eng -> Stg : pending(a.guid)
     activate Stg
-    Stg --> Eng : pending : optional<State>
+    Stg --> Eng : pending : optional<State> (иначе capture(a))
     deactivate Stg
 end
 
@@ -62,36 +62,37 @@ activate Stg
 Stg --> Eng : ok
 deactivate Stg
 
-alt применение настроек успешно (try)
-    opt network.supportsDoh()
+alt [try: применение настроек успешно]
+    opt [network.supportsDoh()]
         Eng -> Net : setGlobalDoh("yes")
-        Eng -> Net : setDoh(reply.server, f->doh)
+        Eng -> Net : setDoh(Doh{reply.server, f->doh, true, true, false})
     end
     Eng -> Net : setDns(a, {reply.server}, false)
     activate Net
-    Eng -> Net : setIpv6(a, !p.ipv4Only)
+    opt [p.ipv4Only || original->ipv6]
+        Eng -> Net : setIpv6(a, p.ipv4Only ? false : *original->ipv6)
+    end
     Eng -> Net : flush()
     Net --> Eng : ok
     deactivate Net
 
-    loop для каждого прежнего адаптера b != a
+    loop [для прежних адаптеров b.applied && b.guid != a.guid]
         ref over Eng, Net : restoreAdapter(*old, b)
         Eng -> Stg : save(current)
     end
 
     Eng -> Stg : save(current)
-    Eng --> Win : "Подключено: " + f->name + " · " + a.name
-else ошибка применения (catch std::exception)
+    Eng --> Win : "Подключено: " + f->name + " · " + a.name + ". DNS отвечает."
+else [catch std::exception &e: откат настроек]
     ref over Eng, Net : restoreAdapter(a, rollback)
-    opt rollbackDoh / rollbackGlobal заданы
-        Eng -> Net : setDoh(*rollbackDoh)
-        Eng -> Net : setGlobalDoh(*rollbackGlobal)
+    opt [rollbackDoh / rollbackGlobal заданы]
+        Eng -> Net : setDoh(*rollbackDoh); setGlobalDoh(*rollbackGlobal)
     end
-    Eng -> Stg : save(current) [откат State]
+    Eng -> Stg : save(current) [возврат before; при сбое -> store.log]
     Eng --> Win : <<exception>> throw Error("Не удалось настроить DNS...")
 end
 
 deactivate Eng
-[<-- Win : **Конец**: обновление UI / уведомление
+[<-- Win : **КОНЕЦ**: обновление UI / уведомление
 deactivate Win
 @enduml
