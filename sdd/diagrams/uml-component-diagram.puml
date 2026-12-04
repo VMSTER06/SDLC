@@ -1,4 +1,4 @@
-@startuml uml-component-diagram
+﻿@startuml uml-component-diagram
 skinparam componentStyle uml2
 title Диаграмма компонентов ПО Murik DNS 3.1 (UML 2.5)
 
@@ -59,7 +59,7 @@ component "WindowsPlatform" <<subsystem>> {
 
   component ":WindowsNetwork" as c_wnet
   component ":NativeProbe" as c_nprobe
-  component ":TaskScheduler & Log" as c_sched
+  component ":TaskScheduler" as c_sched
 
   p_plat_net --> c_wnet : <<delegate>>
   p_plat_probe --> c_nprobe : <<delegate>>
