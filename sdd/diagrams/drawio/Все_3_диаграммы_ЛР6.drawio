@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="class" name="1. Диаграмма классов">
+    <mxGraphModel dx="1400" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1080" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Диаграмма классов ПО Murik DNS 3.1 (UML 2.5)" style="text;html=0;align=center;fontFamily=Times New Roman;fontSize=16;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="350.0" y="10.0" width="800.0" height="30.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="Presentation Layer (Qt 6 Widgets)" style="shape=folder;fontStyle=1;tabWidth=260;tabHeight=24;tabPosition=left;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="20.0" y="48.0" width="1450.0" height="230.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="Core Layer (murik::core)" style="shape=folder;fontStyle=1;tabWidth=260;tabHeight=24;tabPosition=left;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="20.0" y="298.0" width="1450.0" height="480.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="Platform Layer (Windows Adapters)" style="shape=folder;fontStyle=1;tabWidth=260;tabHeight=24;tabPosition=left;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="20.0" y="798.0" width="1450.0" height="195.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="QWidget" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="45.0" y="95.0" width="110.0" height="40.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="«final» Window
+────────────────────────
+- store : Storage&amp;
+- network : Network&amp;
+- probe : Probe&amp;
+- engine : Engine
+- benchmarks : Benchmarks
+- policy : Policy
+- preferences : Preferences
+- state : State
+- cancel : Cancel
+────────────────────────
++ «create» Window(...)
++ ready() : bool / + idle() : bool
+- pickBest() / connectSelected() / restore()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="185.0" y="84.0" width="290.0" height="178.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="«final» CheckDelegate
+────────────────────
++ colors : Palette
+────────────────────
++ paint(...)
++ editorEvent(...)" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="525.0" y="100.0" width="215.0" height="110.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="QStyledItemDelegate" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="555.0" y="226.0" width="155.0" height="36.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="«final, planned, F-10» ProfileEditor
+────────────────────────
+- catalog : ProfileCatalog&amp;
+- probe : Probe&amp;
+────────────────────────
++ addProfile() / editProfile() / removeProfile()
++ testProfile() / importFile() / exportFile()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="800.0" y="86.0" width="300.0" height="130.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="QDialog" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1150.0" y="130.0" width="110.0" height="40.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="Engine
+────────────────────────
+- store : Storage&amp;
+- network : Network&amp;
+- probe : Probe&amp;
+- gate : std::mutex
+- current : State
+────────────────────────
++ connect(a, prefs, c) : QString
++ restore() : QString
++ restorePrevious() : void
+- restoreAdapter(a, b) : void" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="45.0" y="342.0" width="260.0" height="185.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="Benchmarks
+────────────────────────
++ store : Storage&amp;
++ probe : Probe&amp;
+────────────────────────
++ {static} rank(results, excluded)
++ run(a, prefs, doh, c) : BenchmarkRun
++ remembered(a) / remember(run)" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="335.0" y="342.0" width="270.0" height="130.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="«struct» Policy
+────────────────────────
++ settings : Preferences
++ wanted, failures, nextAttempt, nextHealth
+────────────────────────
++ arm() / stop() / update()
++ evaluate(adapters, up, now) : Decision
++ succeeded() / failed() / healthy()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="635.0" y="342.0" width="280.0" height="140.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="Storage
+────────────────────────
++ root : QString
+────────────────────────
++ {static} read(path) / write(path, data)
++ log(s) / preferences() / state()
++ save(p) / save(s) / archive(s, reason)" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="945.0" y="342.0" width="260.0" height="135.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="«service, planned, F-10» ProfileCatalog
+────────────────────────
+- items : vector&lt;Profile&gt;
+────────────────────────
++ loadDefaults() / loadUser(path)
++ all() / find(name)" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1225.0" y="342.0" width="225.0" height="115.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="«interface» Network
+────────────────────────
++ supportsDoh() : bool
++ adapters() : vector&lt;Adapter&gt;
++ setDns() / setIpv6() / setDoh()
++ capture(a) : Backup / flush()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="45.0" y="565.0" width="255.0" height="135.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="«interface» Probe
+────────────────────────
++ check(p, doh, https, host, c, deadline) : ProbeReply" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="335.0" y="565.0" width="270.0" height="80.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="«struct» State
+────────────────────
++ active : bool
++ profile, guid, server
++ global : optional&lt;QString&gt;
++ adapters : vector&lt;Backup&gt;
++ doh : vector&lt;Doh&gt;" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="635.0" y="520.0" width="210.0" height="125.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="«struct» Preferences
+────────────────────
++ autoConnect, startMinimized, dark
++ ipv4Only, autoReconnect, followNetwork
++ profile, adapterGuid, excluded, extra" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="870.0" y="520.0" width="260.0" height="105.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="Сущности и вспомогательные типы
+────────────────────────
+Backup, Doh, Profile, Adapter, BenchmarkRun,
+Measurement, ProbeReply, Decision, AutoAction,
+Cancel (shared_ptr&lt;atomic_bool&gt;), Error, Canceled,
+ServiceList «planned, F-10»" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="635.0" y="665.0" width="495.0" height="95.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="«final» WindowsNetwork
+────────────────────
++ adapters() / setDns() / setDoh()
++ globalDoh() / flush()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="45.0" y="845.0" width="260.0" height="95.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="«test» FakeNetwork
+────────────────────
++ adapters() / setDns()
++ globalDoh() / setGlobalDoh()" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="345.0" y="845.0" width="240.0" height="95.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="«final» NativeProbe
+────────────────────
++ check(p, doh, https, host, c, deadline)" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="645.0" y="845.0" width="270.0" height="85.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="«test» FakeProbe
+────────────────────
++ check(p, doh, https, host, c, deadline)" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fontSize=10.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="965.0" y="845.0" width="260.0" height="85.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="" style="endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="7" target="6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" value="" style="endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="8" target="9">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="" style="endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="10" target="11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" value="1 (Qt parent-child)" style="startArrow=diamondThin;startFill=1;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="«use»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="7" target="10">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" value="1" style="startArrow=diamondThin;startFill=1;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="7" target="12">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" value="1" style="startArrow=diamondThin;startFill=1;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="7" target="13">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="1" style="startArrow=diamondThin;startFill=1;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="7" target="14">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" value="1" style="startArrow=diamondThin;startFill=0;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="10" target="16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" value="1" style="startArrow=diamondThin;startFill=1;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="12" target="19">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="1" style="startArrow=diamondThin;startFill=0;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="12" target="15">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="37" value="1" style="startArrow=diamondThin;startFill=0;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="12" target="17">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" value="1" style="startArrow=diamondThin;startFill=0;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="13" target="18">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="39" value="1" style="startArrow=diamondThin;startFill=0;endArrow=none;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="13" target="15">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="40" value="" style="dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="22" target="17">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="41" value="" style="dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="23" target="17">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="42" value="" style="dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="24" target="18">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="43" value="" style="dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="25" target="18">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="44" value="Диаграмма классов ПО Murik DNS 3.1 (отвечает за статическую структуру классов, интерфейсов, полей, методов и связей кода)" style="text;html=0;align=center;fontFamily=Times New Roman;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="1015.0" width="1420.0" height="32.0" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="component" name="2. Диаграмма компонентов">
+    <mxGraphModel dx="1400" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1020" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Диаграмма компонентов ПО Murik DNS 3.1 (UML 2.5)" style="text;html=0;align=center;fontFamily=Times New Roman;fontSize=15;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="200.0" y="10.0" width="700.0" height="28.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="«subsystem»
+PresentationUI" style="shape=component;jettyWidth=10;jettyHeight=6;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=8;fontStyle=1;fontSize=12.5;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="160.0" y="48.0" width="760.0" height="190.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value=":TrayIcon" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="210.0" y="105.0" width="130.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value=":Window" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="430.0" y="105.0" width="150.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="«planned, F-10»
+:ProfileEditor" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="680.0" y="105.0" width="180.0" height="55.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="260.0" y="232.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="400.0" y="232.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="540.0" y="232.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="680.0" y="232.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="810.0" y="232.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="IDnsControl" style="ellipse;whiteSpace=wrap;html=0;fontSize=10.5;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="256.0" y="295.0" width="20.0" height="20.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="IPolicyEvents" style="ellipse;whiteSpace=wrap;html=0;fontSize=10.5;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="396.0" y="295.0" width="20.0" height="20.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="IBenchmark" style="ellipse;whiteSpace=wrap;html=0;fontSize=10.5;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="536.0" y="295.0" width="20.0" height="20.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="IProfileCatalog" style="ellipse;whiteSpace=wrap;html=0;fontSize=10.5;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="676.0" y="295.0" width="20.0" height="20.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="IScheduler" style="ellipse;whiteSpace=wrap;html=0;fontSize=10.5;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="940.0" y="510.0" width="20.0" height="20.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="«subsystem»
+MurikCore" style="shape=component;jettyWidth=10;jettyHeight=6;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=8;fontStyle=1;fontSize=12.5;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="160.0" y="365.0" width="720.0" height="240.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="260.0" y="359.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="400.0" y="359.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="540.0" y="359.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="680.0" y="359.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="340.0" y="599.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="560.0" y="599.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value=":Engine" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="200.0" y="425.0" width="125.0" height="48.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value=":Policy" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="345.0" y="425.0" width="120.0" height="48.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value=":Benchmarks" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="485.0" y="425.0" width="145.0" height="48.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="«planned, F-10»
+:ProfileCatalog" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="650.0" y="422.0" width="185.0" height="54.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value=":Storage" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="440.0" y="535.0" width="140.0" height="46.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="INetwork" style="ellipse;whiteSpace=wrap;html=0;fontSize=10.5;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="336.0" y="650.0" width="20.0" height="20.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="IProbe" style="ellipse;whiteSpace=wrap;html=0;fontSize=10.5;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="556.0" y="650.0" width="20.0" height="20.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="«subsystem»
+WindowsPlatform" style="shape=component;jettyWidth=10;jettyHeight=6;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=8;fontStyle=1;fontSize=12.5;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="210.0" y="715.0" width="760.0" height="145.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="340.0" y="709.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="560.0" y="709.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="709.0" width="12.0" height="12.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value=":WindowsNetwork" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="250.0" y="780.0" width="190.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value=":NativeProbe" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="480.0" y="780.0" width="175.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value=":TaskScheduler" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="720.0" y="780.0" width="195.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="«component»
+Qt 6 (Core, Gui, Widgets, Network, Concurrent, Test)" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="60.0" y="895.0" width="460.0" height="52.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="«component»
+Windows OS (IP Helper, Schannel, netsh, COM/WMI, DnsApi, Winsock2)" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="550.0" y="895.0" width="490.0" height="52.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="40" value="«use»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="41" value="«use»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="5" target="6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="42" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="43" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="5" target="8">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="44" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="5" target="9">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="45" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="5" target="11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="10">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="47" value="" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="7" target="12">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="48" value="" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="8" target="13">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="49" value="" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="9" target="14">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="50" value="" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="10" target="15">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="51" value="" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="11" target="16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950.0" y="238.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="52" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="12" target="18">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="53" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="13" target="19">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="54" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="14" target="20">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="55" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="15" target="21">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="56" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="18" target="24">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="57" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="19" target="25">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="58" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="20" target="26">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="59" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="21" target="27">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60" value="IStorage" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="24" target="28">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="61" value="IStorage" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="26" target="28">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="62" value="IStorage" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="27" target="28">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="63" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="24" target="22">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="64" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="26" target="23">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="65" value="" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="22" target="29">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="66" value="" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="23" target="30">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="67" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="29" target="32">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="68" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="30" target="33">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="69" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.3;" edge="1" parent="1" source="16" target="34">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950.0" y="715.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="70" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="32" target="35">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="71" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="33" target="36">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="72" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="34" target="37">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="73" value="«use»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="35" target="39">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="74" value="«use»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=9.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="36" target="38">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="75" value="Диаграмма компонентов ПО Murik DNS 3.1 (отвечает за декомпозицию подсистем, граничные порты, интерфейсы и коннекторы делегирования)" style="text;html=0;align=center;fontFamily=Times New Roman;fontSize=12;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="20.0" y="968.0" width="1060.0" height="32.0" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="deployment" name="3. Диаграмма развёртывания">
+    <mxGraphModel dx="1400" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="780" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Диаграмма развёртывания ПО Murik DNS 3.1 (UML 2.5)" style="text;html=0;align=center;fontFamily=Times New Roman;fontSize=15;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="240.0" y="10.0" width="800.0" height="28.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="«device»
+ПК пользователя (Windows 11 x64)" style="shape=cube;size=14;direction=south;flipH=1;boundedLbl=1;html=0;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=12;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="24.0" y="48.0" width="860.0" height="640.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="«executionEnvironment»
+OS Windows 11 / WinAPI + Qt 6 Runtime" style="rounded=0;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=8;fontStyle=1;fontSize=11.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="48.0" y="108.0" width="800.0" height="560.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="«artifact» MurikDNS.zip (Portable)" style="rounded=0;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=6;fontStyle=1;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="70.0" y="158.0" width="755.0" height="195.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="«artifact»
+MurikDNS.exe
+(manifest: requireAdministrator,
+embedded qrc: profiles.json)" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="92.0" y="195.0" width="250.0" height="92.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="«folder» platforms/
+qwindows.dll" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="365.0" y="195.0" width="145.0" height="58.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="«folder» tls/
+qschannelbackend.dll" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="525.0" y="195.0" width="165.0" height="58.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="«library» Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll,
+Qt6Network.dll, Qt6Concurrent.dll, Qt6Test.dll" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="365.0" y="270.0" width="325.0" height="65.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="«file»
+THIRD-PARTY.txt" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="705.0" y="195.0" width="105.0" height="65.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="«component»
+PresentationUI" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="80.0" y="395.0" width="130.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="«component»
+MurikCore" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="225.0" y="395.0" width="120.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="«component»
+WindowsPlatform" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="395.0" width="140.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="«artifact» %LOCALAPPDATA%\WebShiftDnsSwitcher" style="rounded=0;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=6;fontStyle=1;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="80.0" y="480.0" width="745.0" height="168.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="preferences.json" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="520.0" width="125.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="connection-state.json" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="240.0" y="520.0" width="145.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="benchmarks.json" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="400.0" y="520.0" width="125.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="«planned, F-10»
+user-profiles.json" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="540.0" y="520.0" width="130.0" height="48.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="«folder» pending/" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="582.0" width="125.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="«folder» history/" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="240.0" y="582.0" width="125.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="smartdns-native.log
+(целевой: murik.log, F-09)" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="385.0" y="580.0" width="220.0" height="48.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="«device»
+15 DNS-провайдеров" style="shape=cube;size=14;direction=south;flipH=1;boundedLbl=1;html=0;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=12;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="980.0" y="220.0" width="250.0" height="110.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="«device»
+Проверяемые сервисы
+(chatgpt.com, claude.ai, F-10)" style="shape=cube;size=14;direction=south;flipH=1;boundedLbl=1;html=0;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=12;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="980.0" y="420.0" width="250.0" height="120.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="«manifest»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="«manifest»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="12">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="«manifest»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="13">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" value="R/W (Storage::write: ReplaceFileW / MoveFileExW)" style="startArrow=open;endArrow=open;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620.0" y="420.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="«UDP 53 / DoH 443 / ICMP»" style="endArrow=none;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="22">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" value="«HTTPS 443 GET /cdn-cgi/trace»" style="endArrow=none;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="23">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="Диаграмма развёртывания ПО Murik DNS 3.1 (отвечает за физические узлы, среду исполнения, артефакты поставки и каналы связи)" style="text;html=0;align=center;fontFamily=Times New Roman;fontSize=12.5;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="718.0" width="1200.0" height="32.0" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

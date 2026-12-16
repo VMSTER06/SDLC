@@ -1,4 +1,19 @@
 @startuml uml-deployment-diagram
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam BackgroundColor #FFFFFF
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ComponentBackgroundColor #FFFFFF
+skinparam NodeBackgroundColor #FFFFFF
+skinparam ArtifactBackgroundColor #FFFFFF
+skinparam FolderBackgroundColor #FFFFFF
+skinparam FileBackgroundColor #FFFFFF
+skinparam PackageBackgroundColor #FFFFFF
+skinparam InterfaceBackgroundColor #FFFFFF
+skinparam NoteBackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+skinparam BorderColor #000000
 title Диаграмма развёртывания ПО Murik DNS 3.1 (UML 2.5)
 
 node "ПК пользователя (Windows 11 x64)" <<device>> {

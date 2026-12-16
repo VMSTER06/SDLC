@@ -1,4 +1,19 @@
-﻿@startuml uml-component-diagram
+@startuml uml-component-diagram
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam BackgroundColor #FFFFFF
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ComponentBackgroundColor #FFFFFF
+skinparam NodeBackgroundColor #FFFFFF
+skinparam ArtifactBackgroundColor #FFFFFF
+skinparam FolderBackgroundColor #FFFFFF
+skinparam FileBackgroundColor #FFFFFF
+skinparam PackageBackgroundColor #FFFFFF
+skinparam InterfaceBackgroundColor #FFFFFF
+skinparam NoteBackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+skinparam BorderColor #000000
 skinparam componentStyle uml2
 skinparam nodesep 35
 skinparam ranksep 45

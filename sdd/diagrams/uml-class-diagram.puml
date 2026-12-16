@@ -1,4 +1,20 @@
 @startuml uml-class-diagram
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam BackgroundColor #FFFFFF
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ComponentBackgroundColor #FFFFFF
+skinparam NodeBackgroundColor #FFFFFF
+skinparam ArtifactBackgroundColor #FFFFFF
+skinparam FolderBackgroundColor #FFFFFF
+skinparam FileBackgroundColor #FFFFFF
+skinparam PackageBackgroundColor #FFFFFF
+skinparam InterfaceBackgroundColor #FFFFFF
+skinparam NoteBackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+skinparam BorderColor #000000
+hide circle
 scale max 3200 width
 skinparam classAttributeIconSize 0
 skinparam linetype ortho

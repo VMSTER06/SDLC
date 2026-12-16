@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="deployment" name="3. Диаграмма развёртывания">
+    <mxGraphModel dx="1400" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="780" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Диаграмма развёртывания ПО Murik DNS 3.1 (UML 2.5)" style="text;html=0;align=center;fontFamily=Times New Roman;fontSize=15;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="240.0" y="10.0" width="800.0" height="28.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="«device»
+ПК пользователя (Windows 11 x64)" style="shape=cube;size=14;direction=south;flipH=1;boundedLbl=1;html=0;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=12;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="24.0" y="48.0" width="860.0" height="640.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="«executionEnvironment»
+OS Windows 11 / WinAPI + Qt 6 Runtime" style="rounded=0;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=8;fontStyle=1;fontSize=11.5;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="48.0" y="108.0" width="800.0" height="560.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="«artifact» MurikDNS.zip (Portable)" style="rounded=0;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=6;fontStyle=1;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="70.0" y="158.0" width="755.0" height="195.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="«artifact»
+MurikDNS.exe
+(manifest: requireAdministrator,
+embedded qrc: profiles.json)" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="92.0" y="195.0" width="250.0" height="92.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="«folder» platforms/
+qwindows.dll" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="365.0" y="195.0" width="145.0" height="58.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="«folder» tls/
+qschannelbackend.dll" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="525.0" y="195.0" width="165.0" height="58.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="«library» Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll,
+Qt6Network.dll, Qt6Concurrent.dll, Qt6Test.dll" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="365.0" y="270.0" width="325.0" height="65.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="«file»
+THIRD-PARTY.txt" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="705.0" y="195.0" width="105.0" height="65.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="«component»
+PresentationUI" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="80.0" y="395.0" width="130.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="«component»
+MurikCore" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="225.0" y="395.0" width="120.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="«component»
+WindowsPlatform" style="shape=component;jettyWidth=8;jettyHeight=5;whiteSpace=wrap;html=0;fontSize=11;strokeWidth=1.3;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="395.0" width="140.0" height="50.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="«artifact» %LOCALAPPDATA%\WebShiftDnsSwitcher" style="rounded=0;whiteSpace=wrap;html=0;verticalAlign=top;spacingTop=6;fontStyle=1;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="80.0" y="480.0" width="745.0" height="168.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="preferences.json" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="520.0" width="125.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="connection-state.json" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="240.0" y="520.0" width="145.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="benchmarks.json" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="400.0" y="520.0" width="125.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="«planned, F-10»
+user-profiles.json" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="540.0" y="520.0" width="130.0" height="48.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="«folder» pending/" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="582.0" width="125.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="«folder» history/" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="240.0" y="582.0" width="125.0" height="42.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="smartdns-native.log
+(целевой: murik.log, F-09)" style="shape=note;size=12;whiteSpace=wrap;html=0;fontSize=10.5;strokeWidth=1.2;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="385.0" y="580.0" width="220.0" height="48.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="«device»
+15 DNS-провайдеров" style="shape=cube;size=14;direction=south;flipH=1;boundedLbl=1;html=0;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=12;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="980.0" y="220.0" width="250.0" height="110.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="«device»
+Проверяемые сервисы
+(chatgpt.com, claude.ai, F-10)" style="shape=cube;size=14;direction=south;flipH=1;boundedLbl=1;html=0;verticalAlign=top;spacingTop=10;fontStyle=1;fontSize=12;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="980.0" y="420.0" width="250.0" height="120.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="«manifest»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="«manifest»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="12">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="«manifest»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="13">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" value="R/W (Storage::write: ReplaceFileW / MoveFileExW)" style="startArrow=open;endArrow=open;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620.0" y="420.0"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="«UDP 53 / DoH 443 / ICMP»" style="endArrow=none;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="22">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" value="«HTTPS 443 GET /cdn-cgi/trace»" style="endArrow=none;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="23">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="Диаграмма развёртывания ПО Murik DNS 3.1 (отвечает за физические узлы, среду исполнения, артефакты поставки и каналы связи)" style="text;html=0;align=center;fontFamily=Times New Roman;fontSize=12.5;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="718.0" width="1200.0" height="32.0" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
