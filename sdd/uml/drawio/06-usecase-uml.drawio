@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="usecase" name="1. Диаграмма вариантов использования">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="740" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Диаграмма вариантов использования ПО Murik DNS 3.1" style="text;html=0;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=16;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="220.0" y="10.0" width="640.0" height="30.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="«system» Murik DNS 3.1 (Windows 11 x64)" style="rounded=0;whiteSpace=wrap;verticalAlign=top;spacingTop=8;fontStyle=1;fontSize=13;strokeWidth=1.5;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="215.0" y="48.0" width="665.0" height="605.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="Обычный
+пользователь" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fontStyle=1;fontSize=12;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="70.0" y="130.0" width="30.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="Опытный
+пользователь" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fontStyle=1;fontSize=12;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="70.0" y="400.0" width="30.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="DNS-провайдеры
+и сервисы" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fontStyle=1;fontSize=12;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="970.0" y="190.0" width="30.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="ОС Windows
+(Таймер / Сеть)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fontStyle=1;fontSize=12;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="970.0" y="460.0" width="30.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="ВИ-1: Подобрать
+и подключить DNS" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="272.0" y="95.0" width="236.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="ВИ-3: Отключить DNS
+и восстановить сеть" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="272.0" y="180.0" width="236.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="ВИ-2: Выбрать профиль
+и адаптер вручную" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="272.0" y="285.0" width="236.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="ВИ-4: Исключить
+профили из подбора" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="272.0" y="377.0" width="236.0" height="56.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="ВИ-5: Настроить автозапуск
+и работу в трее" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="272.0" y="462.0" width="236.0" height="56.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="ВИ-7: Свои профили
+и список сервисов (F-10)" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="262.0" y="550.0" width="256.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="Проверить доступность
+DNS и сервисов" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="610.0" y="96.0" width="230.0" height="58.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="Выполнить безопасный
+откат при ошибке" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="610.0" y="206.0" width="230.0" height="58.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="Сохранить снимок
+исходных настроек" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="610.0" y="335.0" width="230.0" height="60.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="ВИ-6: Восстановить
+подключение после смены сети" style="ellipse;whiteSpace=wrap;html=0;fontSize=11.5;strokeWidth=1.4;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="603.0" y="484.0" width="244.0" height="62.0" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="обобщение" style="endArrow=block;endFill=0;endSize=10;strokeColor=#000000;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontStyle=2;" edge="1" parent="1" source="5" target="4">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="4" target="8">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="4" target="9">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="5" target="10">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="5" target="11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="5" target="12">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="5" target="13">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="7" target="17">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="14" target="6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" value="" style="endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;" edge="1" parent="1" source="12" target="7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="«include»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="8" target="14">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" value="«include»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="10" target="14">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="«include»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="8" target="16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" value="«include»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="10" target="16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" value="«include»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="17" target="16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="«extend»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="15" target="8">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" value="«extend»" style="dashed=1;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.3;fontFamily=Times New Roman;fontSize=10.5;fontStyle=2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="15" target="10">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" value="Назначение: определяет границы системы Murik DNS 3.1, действующих лиц и сценарии (7 основных + 3 служебных) — за что отвечает система." style="text;html=0;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11.5;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="668.0" width="1040.0" height="28.0" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
